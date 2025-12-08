@@ -26,3 +26,6 @@ export const OVERTIME_REQUEST_TABLE = "overtime_requests";
 // Payroll Tables
 export const PAYROLL_PERIODS_TABLE = "payroll_periods";
 export const PAYROLLS_TABLE = "payrolls";
+
+//feature
+export const DEPT_FEATURE_TABLE = "departments"; // <--- YANG BARU

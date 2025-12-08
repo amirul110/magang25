@@ -9,11 +9,11 @@ import {
   getAllMasterDepartments,
   getMasterDepartmentsById,
   removeMasterDepartments,
-} from "./department.model.js";
+} from "./master-department.model.js";
 import {
   addMasterDepartmentsSchema,
   updateMasterDepartmentsSchema,
-} from "./department.schemas.js";
+} from "./master-department.schemas.js";
 
 /**
  * [GET] /master-departments - Fetch all Departments

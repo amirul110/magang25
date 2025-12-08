@@ -5,7 +5,7 @@ import {
   Department,
   GetAllDepartment,
   UpdateDepartment,
-} from "./department.types.js";
+} from "./master-department.types.js";
 
 /**
  * Function for generating department code

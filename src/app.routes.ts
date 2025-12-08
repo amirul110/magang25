@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import masterDepartmentRoutes from "@modules/departments/department.routes.js";
+import masterDepartmentRoutes from "@modules/master-departments/master-department.routes.js";
 import masterDivisionRoutes from "@modules/divisions/division.routes.js";
 import masterPositionRoutes from "@modules/positions/position.routes.js";
 import masterOfficeRoutes from "@modules/offices/office.routes.js";
@@ -26,6 +26,8 @@ import adminLeaveRequestRoutes from "@modules/leave-requests/admin-leave-request
 import adminLeaveBalanceRoutes from "@modules/leave-balances/admin-leave-balance.routes.js";
 import adminDashboardRoutes from "@modules/dashboard/admin-dashboard.routes.js";
 
+// feature
+import departmentsFeatureRoutes from "@modules/departments/departments.routes.js";
 const router = Router();
 
 // ==========================
@@ -65,4 +67,6 @@ router.use("/admin/dashboard", adminDashboardRoutes);
 router.use("/admin/leave-requests", adminLeaveRequestRoutes);
 router.use("/admin/leave-balances", adminLeaveBalanceRoutes);
 
+// feature
+router.use("/departments", departmentsFeatureRoutes);
 export default router;

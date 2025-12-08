@@ -5,7 +5,7 @@ import {
   fetchAllMasterDepartments,
   fetchMasterDepartmentsById,
   updateMasterDepartments,
-} from "./department.controller.js";
+} from "./master-department.controller.js";
 import { verifyToken } from "@middleware/jwt.js";
 
 const router = Router();
