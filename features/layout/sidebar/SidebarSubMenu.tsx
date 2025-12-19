@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { MenuItem } from "./sidebarConfig";
+import { MenuItem } from "./SidebarConfig";
 import { SidebarItem } from "./SidebarItem";
 import { usePathname } from "next/navigation";
 import { classNames } from "primereact/utils";
@@ -17,7 +17,7 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
   // 1. Strict check: active if current path starts with child href
   const isChildActive =
     item.children?.some(
-      (child) =>
+      child =>
         child.href &&
         (pathname === child.href || pathname.startsWith(`${child.href}/`))
     ) ?? false;
@@ -31,7 +31,7 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
   }, [isChildActive]);
 
   return (
-    <div className="mb-1">
+    <div className='mb-1'>
       {/* --- Parent Toggle Button --- */}
       <div
         onClick={() => setIsOpen(!isOpen)}
@@ -45,7 +45,7 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
           }
         )}
       >
-        <div className="flex align-items-center gap-3">
+        <div className='flex align-items-center gap-3'>
           {item.icon && (
             <item.icon
               size={20}
@@ -55,7 +55,7 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
               })}
             />
           )}
-          <span className="text-sm">{item.label}</span>
+          <span className='text-sm'>{item.label}</span>
         </div>
 
         <ChevronDown
@@ -71,16 +71,16 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
 
       {/* --- Animation Container --- */}
       <div
-        className="transition-all transition-duration-300 transition-ease-in-out"
+        className='transition-all transition-duration-300 transition-ease-in-out'
         style={{
           display: "grid", // Essential for the row animation
           gridTemplateRows: isOpen ? "1fr" : "0fr",
           opacity: isOpen ? 1 : 0.6,
         }}
       >
-        <div className="overflow-hidden min-h-0">
-          <div className="flex flex-column mt-1">
-            {item.children?.map((child) => (
+        <div className='overflow-hidden min-h-0'>
+          <div className='flex flex-column mt-1'>
+            {item.children?.map(child => (
               <SidebarItem
                 key={child.href}
                 label={child.label}
@@ -88,7 +88,7 @@ export const SidebarSubmenu = ({ item }: SidebarSubmenuProps) => {
                 isActive={pathname === child.href}
                 icon={Dot}
                 // PrimeFlex indentation
-                className="pl-5"
+                className='pl-5'
               />
             ))}
           </div>

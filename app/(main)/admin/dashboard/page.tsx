@@ -1,5 +1,5 @@
-import DashboardManagementPage from "@features/dashboard/pages/DashboardManagementPage";
+import DashboardPage from "@features/dashboard/pages/DashboardPage"
 
-export default function Page() {
-  return <DashboardManagementPage />;
+export default function Page(){
+	return <DashboardPage />
 }

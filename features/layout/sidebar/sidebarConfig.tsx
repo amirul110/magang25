@@ -2,9 +2,9 @@ import {
   Building2,
   ClipboardList,
   FileText,
-  LayoutDashboard,
   Users2,
   LucideIcon,
+	LayoutDashboard,
 } from "lucide-react";
 
 export interface SubMenuItem {
@@ -24,7 +24,7 @@ export interface MenuItem {
 }
 
 export const SIDEBAR_ITEMS: MenuItem[] = [
-  {
+	  {
     id: "dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
@@ -35,7 +35,6 @@ export const SIDEBAR_ITEMS: MenuItem[] = [
     id: "master",
     label: "Master Data",
     icon: FileText,
-    // Parent doesn't need a feature, it relies on children visibility
     children: [
       {
         label: "Master Kantor",
@@ -72,7 +71,6 @@ export const SIDEBAR_ITEMS: MenuItem[] = [
       {
         label: "Pengajuan Cuti",
         href: "/admin/transaction/leave-request",
-        // Example feature name
         requiredFeature: "Leave Request",
       },
       {

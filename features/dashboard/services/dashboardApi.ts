@@ -1,6 +1,6 @@
 import { DashboardStat } from "../schemas/dashboardSchema";
 
-const BASE_URL = "/api/admin/dashboard/metric";
+const BASE_URL = "/api/admin/dashboard/metrics";
 
 /**
  * Fetch dashboard statistics

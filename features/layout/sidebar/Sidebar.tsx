@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { MenuItem, SIDEBAR_ITEMS } from "./sidebarConfig";
+import { MenuItem, SIDEBAR_ITEMS } from "./SidebarConfig";
 import { SidebarItem } from "./SidebarItem";
 import { SidebarSubmenu } from "./SidebarSubMenu";
 import { classNames } from "primereact/utils";
@@ -14,7 +14,7 @@ interface SidebarProps {
   setSidebarOpen: (open: boolean) => void;
 }
 
-export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
+export default function Sidebar ({ sidebarOpen, setSidebarOpen }: SidebarProps) {
   const pathname = usePathname();
   const { canRead, isLoading } = useAuthPermissions();
 
@@ -27,7 +27,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
         // 1. Handle Items with Children (Submenus)
         if (item.children) {
           // Recursively filter children based on THEIR requiredFeature
-          const visibleChildren = item.children.filter((child) =>
+          const visibleChildren = item.children.filter(child =>
             canRead(child.requiredFeature)
           );
 
@@ -98,41 +98,41 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
         })}
       >
         {/* Header */}
-        <div className="flex align-items-center justify-content-between px-4 py-4 h-5rem border-bottom-1 border-200">
-          <div className="flex align-items-center gap-2">
-            <div className="w-2rem h-2rem bg-blue-600 border-round flex align-items-center justify-content-center text-white font-bold">
+        <div className='flex align-items-center justify-content-between px-4 py-4 h-5rem border-bottom-1 border-200'>
+          <div className='flex align-items-center gap-2'>
+            <div className='w-2rem h-2rem bg-blue-600 border-round flex align-items-center justify-content-center text-white font-bold'>
               M
             </div>
-            <span className="font-bold text-xl text-800">
-              Marstech<span className="text-blue-600">HR</span>
+            <span className='font-bold text-xl text-800'>
+              Marstech<span className='text-blue-600'>HR</span>
             </span>
           </div>
 
           <Button
-            icon="pi pi-times"
+            icon='pi pi-times'
             text
             rounded
-            severity="secondary"
-            className="md:hidden"
+            severity='secondary'
+            className='md:hidden'
             onClick={() => setSidebarOpen(false)}
           />
         </div>
 
         {/* Scrollable Navigation Area */}
-        <div className="flex-1 overflow-y-auto px-3 py-4">
+        <div className='flex-1 overflow-y-auto px-3 py-4'>
           {/* Optional: Loading Skeleton */}
           {isLoading && (
-            <div className="flex flex-column gap-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="h-3rem bg-gray-100 border-round"></div>
+            <div className='flex flex-column gap-3'>
+              {[1, 2, 3].map(i => (
+                <div key={i} className='h-3rem bg-gray-100 border-round'></div>
               ))}
             </div>
           )}
 
           {/* Actual Menu */}
           {!isLoading && (
-            <nav className="flex flex-column gap-1">
-              {visibleItems.map((item) => {
+            <nav className='flex flex-column gap-1'>
+              {visibleItems.map(item => {
                 if (item.children && item.children.length > 0) {
                   return <SidebarSubmenu key={item.id} item={item} />;
                 }
@@ -148,7 +148,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
               })}
 
               {visibleItems.length === 0 && (
-                <div className="text-center text-gray-500 text-sm mt-4">
+                <div className='text-center text-gray-500 text-sm mt-4'>
                   Tidak ada menu yang tersedia.
                 </div>
               )}
@@ -157,10 +157,10 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-top-1 border-200 bg-gray-50">
-          <div className="flex flex-column gap-1">
-            <small className="text-500 font-medium">HR System v1.0</small>
-            <small className="text-400 text-xs">
+        <div className='p-4 border-top-1 border-200 bg-gray-50'>
+          <div className='flex flex-column gap-1'>
+            <small className='text-500 font-medium'>HR System v1.0</small>
+            <small className='text-400 text-xs'>
               © {new Date().getFullYear()} Marstech Global
             </small>
           </div>
